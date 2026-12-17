@@ -3,9 +3,17 @@
   become: true
   become_user: root
   tasks:
+    - name: Get latest code-server release
+      uri:
+        url: https://api.github.com/repos/coder/code-server/releases/latest
+        headers:
+          Accept: application/vnd.github+json
+        return_content: yes
+      register: code_server_release
+
     - name: Install vscode
       apt:
-        deb: https://global.codio.com/utils/code-server_4.122.1_amd64.deb
+        deb: "{{ code_server_release.json.assets | selectattr('name', 'match', '^code-server_.*_amd64\\.deb$') | map(attribute='browser_download_url') | first }}"
 
     - name: Create a systemd override
       file:
