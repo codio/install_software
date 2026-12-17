@@ -167,7 +167,7 @@
         "name": "VSCode",
         "description": "Visual Studio Code is a free source-code editor made by Microsoft. Runs on 4000 port. 1G box or more is recommended.",
         "script": "vscode",
-        "version": "4.101",
+        "version": "4.151",
         "category": "IDE"
       },
       "helper_mssql": {
