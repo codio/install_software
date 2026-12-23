@@ -97,7 +97,7 @@
         "name": "GDB",
         "description": "The GNU Project debugger, allows you to see what is going on `inside' another program while it executes -- or what another program was doing at the moment it crashed.",
         "script": "gdb",
-        "version": "7.7.1",
+        "version": "17.1",
         "category": "Utilities"
       },
       "mongo": {
@@ -111,7 +111,7 @@
         "name": "MySQL",
         "description": "MySQL is an open-source relational database management system (RDBMS)",
         "script": "mysql",
-        "version": "5.7.30",
+        "version": "8.0.46",
         "category": "Data Stores"
       },
       "python-lsp": {
