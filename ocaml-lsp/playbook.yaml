@@ -6,9 +6,9 @@
     - apt: update_cache=yes
     - apt: name=ca-certificates state=latest
     - apt: name=apt-transport-https state=present
-    
+
     - name: Add nodesource repository
-      shell: curl -sL https://deb.nodesource.com/setup_16.x | bash -
+      shell: curl -sL https://deb.nodesource.com/setup_24.x | bash -
 
     - apt: update_cache=yes
     - apt: name=nodejs state=present
@@ -31,24 +31,39 @@
           - camlp4-extra
           - m4
           - build-essential
-    
-    - name: Install opam deps
-      apt:
-        state: present
-        name:
-          - opam=1.2.2-6
-      when: ansible_facts['distribution_major_version'] | int < 22
-    
-    - name: Install opam
-      apt:
-        state: present
-        name:
-          - opam
-      when: ansible_facts['distribution_major_version'] | int >= 22
+          - bubblewrap
+          - unzip
 
+    # - name: Install opam deps
+    #   apt:
+    #     state: present
+    #     name:
+    #       - opam=1.2.2-6
+    #   when: ansible_facts['distribution_major_version'] | int < 22
+    
+    # - name: Install opam
+    #   apt:
+    #     state: present
+    #     name:
+    #       - opam
+    #   when: ansible_facts['distribution_major_version'] | int >= 22
+
+
+    # install opam
+    - copy: src=install.sh  dest=/tmp/install_opam.sh mode="u+xrw,g+x,o+x"
+
+    - name: Install opam
+      command: /tmp/install_opam.sh -y
+      become: yes
+      become_user: codio
+      become_method: su
+      become_flags: -l
+
+    - file: path=/tmp/install_opam.sh state=absent
 
     - copy: src=opam.sh dest=/tmp/opam.sh mode="u+xrw,g+x,o+x"
 
+    # install deps
     - name: "Install OCaml Deps"
       command: /tmp/opam.sh
       become: yes
@@ -60,19 +75,13 @@
 
     - file: path=/usr/share/ocaml-language-server state=directory
 
-    - name: Unarchive a file that needs to be downloaded (added in 2.0)
-      unarchive:
-        src: https://global.codio.com/utils/ocaml-language-server-1.0.21.zip
-        dest: /usr/share/ocaml-language-server
-        remote_src: yes
-
     - name: Copy startup script
       copy:
         dest: /usr/share/ocaml-language-server/start-lsp.sh
         content: |
           #!/usr/bin/env sh
 
-          /usr/bin/node /usr/share/ocaml-language-server/bin/server $@ > /tmp/lsp.log 2>&1
+          ocamllsp $@ > /tmp/lsp.log 2>&1
         owner: root
         group: root
         mode: '0755'
