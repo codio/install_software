@@ -132,7 +132,7 @@
         "name": "Language Server for OCaml",
         "description": "A language server for OCaml and related languages.",
         "script": "ocaml-lsp",
-        "version": "1.12.0",
+        "version": "1.28.0",
         "category": "Utilities"
       },
       "ungit": {
